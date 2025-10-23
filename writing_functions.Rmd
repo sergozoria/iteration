@@ -5,8 +5,30 @@ date: "2025-10-23"
 output: html_document
 ---
 
+Write functions. If we're using the same coding more than once, we can create a function that does it for you --> Helps prevent mistakes 
+
+Takes an input, does something else such as 4 = 2^2 which is a specific calculation, whereas y = x^2 is a function. Same with sum_x = x[1], x[2], x[3] as specific computaitons, and where the function sum_x = sum(x)
+
+Use functions for computaitons and operations that need to be repeated
+
+Functions --> arguments, which are inputs, body, which is the code that does stuff, and the return objects, which is what the function produces. Write function that are not super crazy
+
+Arguments --> this is what goes into your function, which get used by the code such as x in mean(x) --> everything single thing the code needs to know for the code to function
+
+Some common names should be df, x, y, and z, for example
+
+Body --> data/input checks using conditional exection, performing operations, and format output
+
+Scoping --> will use whatever is in your global environment because the function is not limited to the function inputs. Function might change if you change something in your global environment 
+
+
+Conditional execution --> If this thing is true, do this, etc. Can be used for specific inputs if condition is met using basic rules such as if, else if, else
+
+Tips on function writing --> start very small but if you notice that you're using a code more than twice
+
 ```{r}
 library(tidyverse)
+library(readxl)
 library(rvest)
 
 knitr::opts_chunk$set(
@@ -29,22 +51,24 @@ scale_fill_discrete = scale_fill_viridis_d
 
 
 ```{r}
-x_vec = rnorm(30, mean = 5, sd = 3)
+x_vec = rnorm(20, mean = 10, sd = 3.5)
 
 (x_vec - mean(x_vec)) / sd(x_vec)
 ```
 
-Function to compute z-scores
+Function to compute z-scores (this is where the argument goes) and then brackets that exectue the given function definitions
+
+We aadded conditional arguments to tell us when it should break
 
 ```{r}
 z_scores = function(x) {
   
-  if(!is.numeric(x)) {
+  if (!is.numeric(x)) { #if char, send an error message, if num, all good. Only execute when the condition is true
     stop("input must be numeric")
   }
   
-  if(length(x) < 3) {
-    stop("Input must have at least three numbers")
+  if (length(x) < 5 ) { #
+    stop("Input must have at least 5 numbers")
   }
   
   z = (x - mean(x)) / sd(x)
@@ -55,6 +79,15 @@ z_scores = function(x) {
 z_scores(x_vec)
 ```
 
+Using the function for a different vector
+
+```{r}
+z_scores(x = x_vec)
+
+num_vec = rnorm(123, mean = 14, sd = 0.4)
+
+z_scores(x = num_vec)
+```
 
 These should give errors
 
@@ -63,5 +96,71 @@ z_scores(3)
 z_scores("serg")
 z_scores(mtcars)
 z_scores(c(TRUE, TRUE, FALSE, TRUE))
+```
+
+Computing stuff
+
+Compute and return the mean and sd of a numeric vector
+
+```{r}
+mean_and_sd = function(x) { # x is what function operates on
+  
+   
+  if (!is.numeric(x)) { #if char, send an error message, if num, all good. Only execute when the condition is true
+    stop("input must be numeric")
+  }
+  
+  if (length(x) < 5 ) { #
+    stop("Only compute mean and sd when the input has 5 or more numbers")
+  }
+  mean_x = mean(x, na.rm = TRUE)
+  sd_x = sd(x, na.rm = TRUE)
+  
+  tibble(
+    mean = mean_x,
+    sd = sd_x
+  ) }
+  
+mean_and_sd(x_vec)
+```
+
+
+
+```{r}
+sim_df =
+  tibble(
+    x = rnorm(n = 300, mean = 3, sd = 2)
+  )
+
+sim_df |> 
+  summarize(
+    mu_hat = mean(x),
+    sigma_hat = sd(x)
+  )
+```
+
+Function to do simulations
+
+```{r}
+sim_mean_sd = function(n_subj = 30, mu = 3, sigma = 2) {
+  
+  sim_df =
+  tibble(
+    x = rnorm(n = n_subj, mean = mu, sd = sigma) # we're giving ourselves argument names which we can change at any time I want to. This generates a df
+  )
+
+  sim_df |> 
+  summarize(
+    mu_hat = mean(x),
+    sigma_hat = sd(x)
+  )
+  
+}
+```
+
+If there's no defaul value in the function, we can define it when we run the df by specifying inside of a parentheses along with the argument name
+
+```{r}
+sim_mean_sd(mu = 49)
 ```
 

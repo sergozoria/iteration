@@ -357,6 +357,32 @@ display: none;
 </div>
 
 
+<p>Write functions. If we’re using the same coding more than once, we
+can create a function that does it for you –&gt; Helps prevent
+mistakes</p>
+<p>Takes an input, does something else such as 4 = 2^2 which is a
+specific calculation, whereas y = x^2 is a function. Same with sum_x =
+x[1], x[2], x[3] as specific computaitons, and where the function sum_x
+= sum(x)</p>
+<p>Use functions for computaitons and operations that need to be
+repeated</p>
+<p>Functions –&gt; arguments, which are inputs, body, which is the code
+that does stuff, and the return objects, which is what the function
+produces. Write function that are not super crazy</p>
+<p>Arguments –&gt; this is what goes into your function, which get used
+by the code such as x in mean(x) –&gt; everything single thing the code
+needs to know for the code to function</p>
+<p>Some common names should be df, x, y, and z, for example</p>
+<p>Body –&gt; data/input checks using conditional exection, performing
+operations, and format output</p>
+<p>Scoping –&gt; will use whatever is in your global environment because
+the function is not limited to the function inputs. Function might
+change if you change something in your global environment</p>
+<p>Conditional execution –&gt; If this thing is true, do this, etc. Can
+be used for specific inputs if condition is met using basic rules such
+as if, else if, else</p>
+<p>Tips on function writing –&gt; start very small but if you notice
+that you’re using a code more than twice</p>
 <pre class="r"><code>library(tidyverse)</code></pre>
 <pre><code>## ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
 ## ✔ dplyr     1.1.4     ✔ readr     2.1.5
@@ -368,7 +394,8 @@ display: none;
 ## ✖ dplyr::filter() masks stats::filter()
 ## ✖ dplyr::lag()    masks stats::lag()
 ## ℹ Use the conflicted package (&lt;http://conflicted.r-lib.org/&gt;) to force all conflicts to become errors</code></pre>
-<pre class="r"><code>library(rvest)</code></pre>
+<pre class="r"><code>library(readxl)
+library(rvest)</code></pre>
 <pre><code>## 
 ## Attaching package: &#39;rvest&#39;
 ## 
@@ -390,23 +417,24 @@ options(
 
 scale_colour_discrete = scale_colour_viridis_d
 scale_fill_discrete = scale_fill_viridis_d</code></pre>
-<pre class="r"><code>x_vec = rnorm(30, mean = 5, sd = 3)
+<pre class="r"><code>x_vec = rnorm(20, mean = 10, sd = 3.5)
 
 (x_vec - mean(x_vec)) / sd(x_vec)</code></pre>
-<pre><code>##  [1] -0.16824268  0.98284978 -0.61049516 -0.96923792  0.92590693  1.44529124
-##  [7] -1.10164048  1.52880617  2.10647876 -0.65687860  0.88590073 -0.06284305
-## [13]  0.74104255 -1.27414493  0.17299135  0.25392195  0.51347635 -0.17161016
-## [19]  0.35749888 -0.07506502 -0.15310237  1.07902454 -0.14448262 -1.56297142
-## [25] -0.91595851 -2.08216637  0.75506626 -1.54999736 -0.21382853 -0.03559031</code></pre>
-<p>Function to compute z-scores</p>
+<pre><code>##  [1]  0.53603516  0.15392963  1.16287026  0.06890591  0.86964132  0.19340380
+##  [7] -0.35774042 -1.18759259 -1.70444873 -1.76480756  0.23333508 -0.36689906
+## [13]  1.28719291  0.61783189  0.58335788 -1.74882711  1.07271711  1.29137383
+## [19] -0.25397485 -0.68630444</code></pre>
+<p>Function to compute z-scores (this is where the argument goes) and
+then brackets that exectue the given function definitions</p>
+<p>We aadded conditional arguments to tell us when it should break</p>
 <pre class="r"><code>z_scores = function(x) {
   
-  if(!is.numeric(x)) {
+  if (!is.numeric(x)) { #if char, send an error message, if num, all good. Only execute when the condition is true
     stop(&quot;input must be numeric&quot;)
   }
   
-  if(length(x) &lt; 3) {
-    stop(&quot;Input must have at least three numbers&quot;)
+  if (length(x) &lt; 5 ) { #
+    stop(&quot;Input must have at least 5 numbers&quot;)
   }
   
   z = (x - mean(x)) / sd(x)
@@ -415,20 +443,88 @@ scale_fill_discrete = scale_fill_viridis_d</code></pre>
 }
 
 z_scores(x_vec)</code></pre>
-<pre><code>##  [1] -0.16824268  0.98284978 -0.61049516 -0.96923792  0.92590693  1.44529124
-##  [7] -1.10164048  1.52880617  2.10647876 -0.65687860  0.88590073 -0.06284305
-## [13]  0.74104255 -1.27414493  0.17299135  0.25392195  0.51347635 -0.17161016
-## [19]  0.35749888 -0.07506502 -0.15310237  1.07902454 -0.14448262 -1.56297142
-## [25] -0.91595851 -2.08216637  0.75506626 -1.54999736 -0.21382853 -0.03559031</code></pre>
+<pre><code>##  [1]  0.53603516  0.15392963  1.16287026  0.06890591  0.86964132  0.19340380
+##  [7] -0.35774042 -1.18759259 -1.70444873 -1.76480756  0.23333508 -0.36689906
+## [13]  1.28719291  0.61783189  0.58335788 -1.74882711  1.07271711  1.29137383
+## [19] -0.25397485 -0.68630444</code></pre>
+<p>Using the function for a different vector</p>
+<pre class="r"><code>z_scores(x = x_vec)</code></pre>
+<pre><code>##  [1]  0.53603516  0.15392963  1.16287026  0.06890591  0.86964132  0.19340380
+##  [7] -0.35774042 -1.18759259 -1.70444873 -1.76480756  0.23333508 -0.36689906
+## [13]  1.28719291  0.61783189  0.58335788 -1.74882711  1.07271711  1.29137383
+## [19] -0.25397485 -0.68630444</code></pre>
+<pre class="r"><code>num_vec = rnorm(123, mean = 14, sd = 0.4)
+
+z_scores(x = num_vec)</code></pre>
+<pre><code>##   [1] -1.36543117 -0.84172009  0.47915444 -0.99956841 -0.81249595  0.62815581
+##   [7]  0.46794604  0.22943825 -0.61623468 -0.04317130  0.22376998  1.20636461
+##  [13]  0.86428334  1.29166501  0.01529601  1.00079019 -0.76261642  0.45042774
+##  [19] -1.47386188  0.34166878  1.30951015  0.02009727  0.51964407 -1.13042788
+##  [25]  0.27681552 -0.41690241 -0.35507819  0.11602527 -0.49379090 -0.19503339
+##  [31]  0.69511842 -0.90295373  0.71588861 -0.63847505 -0.57687959 -2.08854602
+##  [37] -0.87789499  1.15386686 -0.59665944  0.50068080 -0.14711559  0.49691746
+##  [43]  0.49895559  0.41211652  1.68497083  0.20030548 -0.46668952 -0.94751936
+##  [49]  0.18546073  0.84303433  1.37094882  0.56899979  0.81797095 -0.06424008
+##  [55]  1.63047121 -1.09703724  0.95087210 -1.14436017  0.36363764 -0.27625632
+##  [61] -1.68583885  0.60280011  0.92671329  1.04629606 -0.42126353  1.54426123
+##  [67] -0.33481244  1.20355116 -0.92715523  1.57122862 -0.10950805 -0.87727367
+##  [73] -0.73578847 -2.08051165  2.30410426 -1.28916394 -0.72063562  0.91474922
+##  [79] -1.67035070  1.05930332  1.08824803 -1.34738111 -1.82799365  0.61706415
+##  [85]  0.42967149  0.53080464 -0.82932558 -0.44148470 -1.70587350  0.70050373
+##  [91] -1.87946856 -0.65968001 -0.89051318  2.30501255 -1.40908796 -0.56237571
+##  [97]  0.77799931  0.81182785 -0.32902095 -0.62887140  1.04160511 -0.49034807
+## [103]  1.63194156  0.44937453  0.84818752 -2.24356945 -1.40604096 -1.26319745
+## [109]  0.64458514  0.59919260  0.41548197 -1.06154074  2.08003011 -0.41466005
+## [115]  0.73084899 -0.32125641 -0.11426943 -0.21350248 -0.49356266  0.91040135
+## [121]  0.21387215 -0.98271994  1.16807720</code></pre>
 <p>These should give errors</p>
 <pre class="r"><code>z_scores(3)</code></pre>
-<pre><code>## Error in z_scores(3): Input must have at least three numbers</code></pre>
+<pre><code>## Error in z_scores(3): Input must have at least 5 numbers</code></pre>
 <pre class="r"><code>z_scores(&quot;serg&quot;)</code></pre>
 <pre><code>## Error in z_scores(&quot;serg&quot;): input must be numeric</code></pre>
 <pre class="r"><code>z_scores(mtcars)</code></pre>
 <pre><code>## Error in z_scores(mtcars): input must be numeric</code></pre>
 <pre class="r"><code>z_scores(c(TRUE, TRUE, FALSE, TRUE))</code></pre>
 <pre><code>## Error in z_scores(c(TRUE, TRUE, FALSE, TRUE)): input must be numeric</code></pre>
+<p>Computing stuff</p>
+<p>Compute and return the mean and sd of a numeric vector</p>
+<pre class="r"><code>mean_and_sd = function(x) { # x is what function operates on
+  
+   
+  if (!is.numeric(x)) { #if char, send an error message, if num, all good. Only execute when the condition is true
+    stop(&quot;input must be numeric&quot;)
+  }
+  
+  if (length(x) &lt; 5 ) { #
+    stop(&quot;Only compute mean and sd when the input has 5 or more numbers&quot;)
+  }
+  mean_x = mean(x, na.rm = TRUE)
+  sd_x = sd(x, na.rm = TRUE)
+  
+  tibble(
+    mean = mean_x,
+    sd = sd_x
+  ) }
+  
+mean_and_sd(x_vec)</code></pre>
+<pre><code>## # A tibble: 1 × 2
+##    mean    sd
+##   &lt;dbl&gt; &lt;dbl&gt;
+## 1  10.9  3.44</code></pre>
+<pre class="r"><code>sim_df =
+  tibble(
+    x = rnorm(n = 30, mean = 3, sd = 2)
+  )
+
+sim_df |&gt; 
+  summarize(
+    mu_hat = mean(x),
+    sigma_hat = sd(x)
+  )</code></pre>
+<pre><code>## # A tibble: 1 × 2
+##   mu_hat sigma_hat
+##    &lt;dbl&gt;     &lt;dbl&gt;
+## 1   3.21      2.08</code></pre>
 
 
 
